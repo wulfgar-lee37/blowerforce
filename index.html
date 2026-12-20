@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
 <title>BlowerForce — Backpack blower snowball kits</title>
 <meta name="description" content="Press-fit snowball blasters for backpack leaf blowers. PETG. Snow and foam only. A v3719 company." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,7 +38,7 @@ a { color: inherit; }
 .slides::after {
   content: "";
   position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(18,6,4,0.82) 0%, rgba(18,6,4,0.45) 55%, rgba(18,6,4,0.25) 100%);
+  background: linear-gradient(90deg, rgba(18,6,4,0.55) 0%, rgba(18,6,4,0.22) 50%, rgba(18,6,4,0.12) 100%);
 }
 .wrap {
   position: relative; z-index: 1;
@@ -86,9 +87,9 @@ footer a { text-decoration: underline; }
 </head>
 <body>
   <div class="slides" id="slides">
-    <img class="on" src="./slide-red.jpg" alt="Red BlowerForce Y-adapter" />
-    <img src="./slide-blower.jpg" alt="Red adapter on a backpack blower" />
-    <img src="./slide-fight.jpg" alt="Dad winning a happy snowball fight with the blaster" />
+    <img class="on" src="./slide-fight.jpg?v=7" alt="Dad winning a happy snowball fight with the blaster" />
+    <img src="./slide-blower.jpg?v=7" alt="Red adapter on a backpack blower" />
+    <img src="./slide-red.jpg?v=7" alt="Red BlowerForce Y-adapter" />
   </div>
   <div class="dots" id="dots" aria-label="Slideshow"></div>
   <div class="wrap">
@@ -136,7 +137,7 @@ footer a { text-decoration: underline; }
       imgs.forEach((el, k) => el.classList.toggle("on", k === i));
       [...dots.children].forEach((el, k) => el.classList.toggle("on", k === i));
     }
-    setInterval(() => show((i + 1) % imgs.length), 4500);
+    setInterval(() => show((i + 1) % imgs.length), 3000);
   </script>
 </body>
 </html>
