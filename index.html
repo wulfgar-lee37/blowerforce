@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BlowerForce — Backpack blower snowball kits</title>
+<meta name="description" content="Press-fit snowball blasters for backpack leaf blowers. PETG. Snow and foam only. A v3719 company." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --ice: #f4f8fb;
+  --ink: #102018;
+  --muted: #4d5e56;
+  --snow: #ffffff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--ice); color: var(--ink); font-family: "IBM Plex Sans", system-ui, sans-serif; }
+a { color: inherit; }
+.wrap { max-width: 72rem; margin: 0 auto; padding: 1.25rem clamp(1rem, 4vw, 2rem) 4rem; }
+header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 1rem; padding: 0.5rem 0 1.5rem;
+}
+.logo { font-family: "Bebas Neue", Impact, sans-serif; font-size: 2rem; letter-spacing: 0.12em; }
+.tag { color: var(--muted); font-size: 0.85rem; }
+.hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2rem; align-items: center; }
+@media (max-width: 800px) { .hero { grid-template-columns: 1fr; } }
+h1 {
+  font-family: "Bebas Neue", Impact, sans-serif;
+  font-size: clamp(3rem, 9vw, 5.6rem); line-height: 0.9; letter-spacing: 0.04em;
+}
+.lead { margin-top: 1rem; font-size: 1.15rem; color: var(--muted); max-width: 36rem; line-height: 1.5; }
+.price { margin-top: 1.25rem; font-size: 1.4rem; font-weight: 600; }
+.price span { color: var(--muted); font-size: 1rem; font-weight: 400; }
+.cta {
+  display: inline-block; margin-top: 1.4rem; background: var(--ink); color: var(--snow);
+  text-decoration: none; padding: 0.85rem 1.3rem; font-weight: 600; border-radius: 4px;
+}
+.cta.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); margin-left: 0.5rem; }
+.hero img { width: 100%; border-radius: 8px; object-fit: cover; max-height: 28rem; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 3rem; }
+@media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--snow); padding: 1.25rem; border-radius: 8px; }
+.card h2 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+.card p { color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+.legal { margin-top: 3rem; color: var(--muted); font-size: 0.8rem; line-height: 1.5; max-width: 40rem; }
+footer { margin-top: 2rem; color: var(--muted); font-size: 0.8rem; }
+footer a { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">BLOWERFORCE</div>
+      <div class="tag">A v3719 company · v3719.com stays</div>
+    </header>
+    <section class="hero">
+      <div>
+        <h1>SNOWBALL KITS FOR BACKPACK BLOWERS</h1>
+        <p class="lead">Press-fit PETG blaster that hammers onto a ~82&nbsp;mm backpack hose. Extra tubes stack. Snow and foam only.</p>
+        <p class="price">$45 <span>+ shipping · kit</span></p>
+        <a class="cta" href="mailto:hello@blowerforce.v3719.com?subject=BlowerForce%20kit">Reserve a kit</a>
+        <a class="cta ghost" href="https://www.v3719.com/">v3719.com</a>
+      </div>
+      <img src="./hero.jpg" alt="BlowerForce backpack blower snowball kit in a snowy yard" />
+    </section>
+    <section class="grid">
+      <article class="card">
+        <h2>The fit</h2>
+        <p>Made for common Stihl / Echo / Husqvarna backpack hoses (~82 mm OD). Scale in the slicer if yours is different. Not a universal junk collar.</p>
+      </article>
+      <article class="card">
+        <h2>The kit</h2>
+        <p>Hose adapter + extra mag tube. PETG. Hammer-on join. Prints on a Bambu. We ship the printed parts — you bring the blower.</p>
+      </article>
+      <article class="card">
+        <h2>The line</h2>
+        <p>Snowballs and foam. Not ammo. Not a gutter company. Same socket, more toys later if this one sells.</p>
+      </article>
+    </section>
+    <p class="legal">Third-party accessory. Not affiliated with Stihl, Echo, Husqvarna, or any blower brand. Outdoor use. Keep it pointed at snow, not people or windows. v3719.com is the games hub and is not replaced by this shop.</p>
+    <footer>blowerforce.v3719.com · also <a href="https://www.v3719.com/">v3719.com/blowerforce</a> · © BlowerForce</footer>
+  </div>
+</body>
+</html>
