@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="./pay-config.js"></script>
 <style>
 :root {
   --ink: #fffaf7;
@@ -168,6 +169,7 @@ button.cta { font: inherit; cursor: pointer; }
 }
 .card h2 { font-size: 1.05rem; margin-bottom: 0.4rem; }
 .card p { color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+.pay-note { margin-top: 0.7rem; color: var(--muted); font-size: 0.85rem; line-height: 1.4; max-width: 28rem; }
 .legal { margin-top: 2.5rem; color: var(--muted); font-size: 0.78rem; line-height: 1.5; max-width: 44rem; }
 footer { margin-top: 1.25rem; color: var(--muted); font-size: 0.8rem; }
 .dots {
@@ -218,10 +220,12 @@ footer { margin-top: 1.25rem; color: var(--muted); font-size: 0.8rem; }
         <p class="lead">Press-fit blaster that hammers onto a ~82&nbsp;mm backpack hose. Extra tubes stack. We ship the printed parts — you bring the blower.</p>
         <p class="price">$45 <span>+ shipping · kit</span></p>
         <div class="actions">
-          <a class="cta" href="mailto:hello@blowerforce.v3719.com?subject=BlowerForce%20kit">Reserve a kit</a>
+          <a class="cta" id="payBtn" href="#pay">Pay $45 with card</a>
+          <a class="cta ghost" href="mailto:hello@blowerforce.v3719.com?subject=BlowerForce%20kit">Email to reserve</a>
           <a class="cta ghost" href="https://www.v3719.com/">v3719.com</a>
           <button class="cta ghost" type="button" id="howtoBtn" aria-expanded="false" aria-controls="howtoPick">How to use</button>
         </div>
+        <p class="pay-note" id="payNote">Card numbers are entered on Stripe’s checkout — not on this page.</p>
         <div class="howto" id="howto">
           <label class="sr" for="howtoPick">Choose a step</label>
           <select id="howtoPick">
@@ -284,6 +288,21 @@ footer { margin-top: 1.25rem; color: var(--muted); font-size: 0.8rem; }
       timer = setInterval(() => show((i + 1) % imgs.length), 4000);
     }
     start();
+
+    (function pay() {
+      const btn = document.getElementById("payBtn");
+      const note = document.getElementById("payNote");
+      const link = window.BlowerForcePay && window.BlowerForcePay.stripePaymentLink;
+      if (link && /^https:\/\/buy\.stripe\.com\//.test(link)) {
+        btn.href = link;
+        btn.rel = "noopener noreferrer";
+        return;
+      }
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        note.textContent = "Stripe Payment Link is not pasted yet. Card numbers never go on this site — add a buy.stripe.com link in pay-config.js.";
+      });
+    })();
 
     const howto = document.getElementById("howto");
     const howtoBtn = document.getElementById("howtoBtn");
